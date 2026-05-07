@@ -1,0 +1,89 @@
+import { useState } from "react"
+import axios from "axios"
+
+function Signup() {
+
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    password: "",
+    role: "member"
+  })
+
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+
+    try {
+
+      const response = await axios.post(
+        "http://127.0.0.1:8000/signup",
+        formData
+      )
+
+      alert(response.data.message)
+
+    } catch (error) {
+
+      console.log(error)
+
+      alert("Signup Failed")
+    }
+  }
+
+  return (
+    <div style={{padding:"40px"}}>
+
+      <h1>Team Task Manager</h1>
+
+      <form onSubmit={handleSubmit}>
+
+        <input
+          type="text"
+          placeholder="Name"
+          onChange={(e)=>
+            setFormData({
+              ...formData,
+              name:e.target.value
+            })
+          }
+        />
+
+        <br /><br />
+
+        <input
+          type="email"
+          placeholder="Email"
+          onChange={(e)=>
+            setFormData({
+              ...formData,
+              email:e.target.value
+            })
+          }
+        />
+
+        <br /><br />
+
+        <input
+          type="password"
+          placeholder="Password"
+          onChange={(e)=>
+            setFormData({
+              ...formData,
+              password:e.target.value
+            })
+          }
+        />
+
+        <br /><br />
+
+        <button type="submit">
+          Signup
+        </button>
+
+      </form>
+
+    </div>
+  )
+}
+
+export default Signup
