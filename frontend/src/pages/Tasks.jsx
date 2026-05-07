@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react"
 import axios from "axios"
 
+import API_URL from "../api"
+
 import toast, {
   Toaster
 } from "react-hot-toast"
@@ -151,7 +153,7 @@ function Tasks() {
       setLoading(true)
 
       const response = await axios.get(
-        "http://127.0.0.1:8000/tasks"
+        `${API_URL}/tasks`
       )
 
       setTasks(response.data)
@@ -181,7 +183,7 @@ function Tasks() {
       if (editingTaskId) {
 
         await axios.put(
-          `http://127.0.0.1:8000/tasks/${editingTaskId}`,
+          `${API_URL}/tasks/${editingTaskId}`,
           {
             ...formData,
             assigned_to: Number(formData.assigned_to)
@@ -198,7 +200,7 @@ function Tasks() {
       else {
 
         await axios.post(
-          "http://127.0.0.1:8000/tasks",
+          `${API_URL}/tasks`,
           {
             ...formData,
             assigned_to: Number(formData.assigned_to)
@@ -235,7 +237,7 @@ function Tasks() {
     try {
 
       await axios.delete(
-        `http://127.0.0.1:8000/tasks/${id}`
+        `${API_URL}/tasks/${id}`
       )
 
       toast.success("Task Deleted")
@@ -257,7 +259,7 @@ function Tasks() {
     try {
 
       await axios.put(
-        `http://127.0.0.1:8000/tasks/${task.id}`,
+        `${API_URL}/tasks/${task.id}`,
         {
           title: task.title,
           status: "Completed",
